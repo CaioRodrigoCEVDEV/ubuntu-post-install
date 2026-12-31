@@ -1,0 +1,12 @@
+# Logs gerados pelos instaladores
+ubuntu-post-install-*.log
+instalar-ambiente-*.log
+
+# Arquivos temporários e backups
+*.tmp
+*.bak
+*~
+
+# Configurações locais de editores
+.vscode/
+.idea/
