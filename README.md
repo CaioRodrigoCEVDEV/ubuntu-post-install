@@ -65,17 +65,17 @@ O projeto foi pensado para ser executado novamente: os módulos verificam se os 
 
 ## Aplicativos disponíveis
 
-| Aplicativo | Script individual | Descrição |
-|---|---|---|
-| Vim | `scripts/apps/vim.sh` | Editor de texto para terminal. |
-| Samba | `scripts/apps/samba.sh` | Instala os pacotes Samba; não cria compartilhamentos. |
-| Google Chrome | `scripts/apps/google-chrome.sh` | Navegador instalado pelo repositório oficial do Google. |
-| Oracle VirtualBox 7.2 | `scripts/apps/virtualbox.sh` | Virtualização pelo repositório oficial da Oracle. |
-| DBeaver Community | `scripts/apps/dbeaver.sh` | Cliente gráfico para bancos de dados. |
-| Docker Engine + Compose | `scripts/apps/docker.sh` | Instala Docker Engine e Docker Compose. |
-| OpenCode Desktop | `scripts/apps/opencode.sh` | Baixa o último `.deb` Linux `amd64` publicado no GitHub. |
-| ble.sh | `scripts/apps/blesh.sh` | Editor avançado do Bash, com sugestões e autocomplete baseado no histórico. |
-| Vitals | `scripts/apps/vitals.sh` | Extensão GNOME para monitoramento de recursos do sistema. |
+| Ícone | Aplicativo | Script individual | Descrição |
+|:---:|---|---|---|
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vim/vim-original.svg" height="32" alt="Logo do Vim"> | **Vim** | `scripts/apps/vim.sh` | Editor de texto para terminal. |
+| <img src="https://samba.org/samba/style/2010/samba_2010_logo_transparent_s_only.png" height="32" alt="Logo do Samba"> | **Samba** | `scripts/apps/samba.sh` | Instala os pacotes Samba; não cria compartilhamentos. |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/chrome/chrome-original.svg" height="32" alt="Logo do Google Chrome"> | **Google Chrome** | `scripts/apps/google-chrome.sh` | Navegador instalado pelo repositório oficial do Google. |
+| <img src="https://www.virtualbox.org/graphics/vbox_logo2_gradient.png" height="32" alt="Logo do Oracle VirtualBox"> | **Oracle VirtualBox 7.2** | `scripts/apps/virtualbox.sh` | Virtualização pelo repositório oficial da Oracle. |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dbeaver/dbeaver-original.svg" height="32" alt="Logo do DBeaver"> | **DBeaver Community** | `scripts/apps/dbeaver.sh` | Cliente gráfico para bancos de dados. |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" height="32" alt="Logo do Docker"> | **Docker Engine + Compose** | `scripts/apps/docker.sh` | Instala Docker Engine e Docker Compose. |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="https://opencode.ai/brand/files/opencode-logo-dark-square.svg"><source media="(prefers-color-scheme: light)" srcset="https://opencode.ai/brand/files/opencode-logo-light-square.svg"><img src="https://opencode.ai/brand/files/opencode-logo-light-square.svg" height="32" alt="Logo do OpenCode Desktop"></picture> | **OpenCode Desktop** | `scripts/apps/opencode.sh` | Baixa o último `.deb` Linux `amd64` publicado no GitHub. |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bash/bash-original.svg" height="32" alt="Logo do Bash, usado pelo ble.sh"> | **ble.sh** | `scripts/apps/blesh.sh` | Editor avançado do Bash, com sugestões e autocomplete baseado no histórico. |
+| <img src="https://cdn.simpleicons.org/gnome/4A86CF" height="32" alt="Logo do GNOME, usado pelo Vitals"> | **Vitals** | `scripts/apps/vitals.sh` | Extensão GNOME para monitoramento de recursos do sistema. |
 
 ### Detalhes por componente
 
