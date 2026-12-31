@@ -22,7 +22,7 @@
 ## Sumário
 
 - [Visão geral](#visão-geral)
-- [Aplicativos disponíveis](#aplicativos-disponíveis)
+- [Aplicativos e extensões disponíveis](#aplicativos-e-extensões-disponíveis)
 - [Compatibilidade](#compatibilidade)
 - [Como usar o instalador principal](#como-usar-o-instalador-principal)
 - [Instalar apenas um aplicativo](#instalar-apenas-um-aplicativo)
@@ -59,11 +59,14 @@ O projeto foi pensado para ser executado novamente: os módulos verificam se os 
   <img alt="DBeaver Community" src="https://img.shields.io/badge/DBeaver-382923?style=for-the-badge&logo=dbeaver&logoColor=white">
   <img alt="Docker Engine + Compose" src="https://img.shields.io/badge/Docker%20%2B%20Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white">
   <img alt="OpenCode Desktop" src="https://img.shields.io/badge/OpenCode%20Desktop-1E1E1E?style=for-the-badge&logo=opencode&logoColor=white">
+  <img alt="VLC" src="https://img.shields.io/badge/VLC-FF8800?style=for-the-badge&logo=vlcmediaplayer&logoColor=white">
   <img alt="ble.sh" src="https://img.shields.io/badge/ble.sh-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white">
+  <img alt="Advanced Media Controller" src="https://img.shields.io/badge/Advanced%20Media%20Controller-E95420?style=for-the-badge&logo=gnome&logoColor=white">
+  <img alt="GSConnect" src="https://img.shields.io/badge/GSConnect-4A86CF?style=for-the-badge&logo=gnome&logoColor=white">
   <img alt="Vitals" src="https://img.shields.io/badge/Vitals-4A86CF?style=for-the-badge&logo=gnome&logoColor=white">
 </p>
 
-## Aplicativos disponíveis
+## Aplicativos e extensões disponíveis
 
 | Ícone | Aplicativo | Script individual | Descrição |
 |:---:|---|---|---|
@@ -74,13 +77,19 @@ O projeto foi pensado para ser executado novamente: os módulos verificam se os 
 | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dbeaver/dbeaver-original.svg" height="32" alt="Logo do DBeaver"> | **DBeaver Community** | `scripts/apps/dbeaver.sh` | Cliente gráfico para bancos de dados. |
 | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" height="32" alt="Logo do Docker"> | **Docker Engine + Compose** | `scripts/apps/docker.sh` | Instala Docker Engine e Docker Compose. |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="https://opencode.ai/brand/files/opencode-logo-dark-square.svg"><source media="(prefers-color-scheme: light)" srcset="https://opencode.ai/brand/files/opencode-logo-light-square.svg"><img src="https://opencode.ai/brand/files/opencode-logo-light-square.svg" height="32" alt="Logo do OpenCode Desktop"></picture> | **OpenCode Desktop** | `scripts/apps/opencode.sh` | Baixa o último `.deb` Linux `amd64` publicado no GitHub. |
+| <img src="https://cdn.simpleicons.org/vlcmediaplayer/FF8800" height="32" alt="Logo do VLC"> | **VLC** | `scripts/apps/vlc.sh` | Player multimídia instalado pelos repositórios do Ubuntu. |
 | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bash/bash-original.svg" height="32" alt="Logo do Bash, usado pelo ble.sh"> | **ble.sh** | `scripts/apps/blesh.sh` | Editor avançado do Bash, com sugestões e autocomplete baseado no histórico. |
+| <img src="https://extensions.gnome.org/extension-data/icons/icon_9184.png" height="32" alt="Logo do Advanced Media Controller"> | **Advanced Media Controller** | `scripts/apps/advanced-media-controller.sh` | Extensão GNOME com controles de mídia MPRIS no painel. |
+| <img src="https://extensions.gnome.org/extension-data/icons/icon_1319_VlYFTP0.png" height="32" alt="Logo do GSConnect"> | **GSConnect** | `scripts/apps/gsconnect.sh` | Extensão GNOME compatível com KDE Connect para integração com dispositivos móveis. |
 | <img src="https://cdn.simpleicons.org/gnome/4A86CF" height="32" alt="Logo do GNOME, usado pelo Vitals"> | **Vitals** | `scripts/apps/vitals.sh` | Extensão GNOME para monitoramento de recursos do sistema. |
 
 ### Detalhes por componente
 
 - **ble.sh:** instalado em `~/.local/share/blesh`. O módulo configura o carregamento automático em sessões interativas do Bash, adicionando um bloco identificado no `~/.bashrc`. Não duplica o bloco em execuções futuras. Abra um novo terminal ou execute `source ~/.bashrc` para ativar.
 - **OpenCode Desktop:** consulta a API de releases do GitHub e procura `opencode-desktop-linux-amd64.deb`. Se a API disponibilizar um digest SHA-256, o arquivo é validado antes da instalação.
+- **VLC:** instalado pelo pacote `vlc` disponibilizado nos repositórios oficiais do Ubuntu.
+- **Advanced Media Controller:** o módulo instala a extensão `advanced-media-controller@sanjai.com` compatível com a versão principal do GNOME Shell detectada. A ativação da extensão fica a cargo do usuário.
+- **GSConnect:** o módulo instala a extensão `gsconnect@andyholmes.github.io` compatível com a versão principal do GNOME Shell detectada. A ativação e o pareamento com dispositivos ficam a cargo do usuário.
 - **Vitals:** o módulo instala a extensão compatível com a versão principal do GNOME Shell detectada. A ativação da extensão fica a cargo do usuário.
 - **Docker:** o usuário não é adicionado automaticamente ao grupo `docker`, pois essa associação concede privilégios elevados.
 - **Samba:** somente os pacotes são instalados. Configuração de usuários, pastas compartilhadas, permissões e rede não faz parte deste projeto.
@@ -167,7 +176,10 @@ ubuntu-post-install/
         ├── dbeaver.sh
         ├── docker.sh
         ├── opencode.sh
+        ├── vlc.sh
         ├── blesh.sh
+        ├── advanced-media-controller.sh
+        ├── gsconnect.sh
         └── vitals.sh
 ```
 
@@ -175,7 +187,7 @@ ubuntu-post-install/
 
 - `instalar-ambiente.sh`: valida o ambiente, prepara dependências e orquestra os módulos.
 - `scripts/apps/`: contém um instalador independente por aplicativo.
-- `lib/common.sh`: concentra funções reutilizadas, como validação do Ubuntu, logs, verificação de pacotes e instalação APT.
+- `lib/common.sh`: concentra funções reutilizadas, como validação do Ubuntu, logs, verificação de pacotes, instalação APT e instalação de extensões GNOME.
 
 Ao adicionar uma aplicação, crie um novo módulo em `scripts/apps/` e inclua seu nome no array `APP_SCRIPTS` do instalador principal. Atualize também a tabela deste README.
 
@@ -213,7 +225,7 @@ O escopo é a instalação de aplicativos. O projeto não:
 - Configura compartilhamentos Samba, usuários ou permissões.
 - Cria projetos, redes, volumes ou containers Docker.
 - Adiciona o usuário ao grupo `docker`.
-- Ativa ou personaliza a extensão Vitals.
+- Ativa, pareia dispositivos ou personaliza extensões GNOME (Advanced Media Controller, GSConnect e Vitals).
 - Configura chaves SSH, credenciais ou preferências pessoais.
 - Instala drivers proprietários de vídeo ou modifica parâmetros do kernel.
 - Remove aplicativos ou pacotes existentes.

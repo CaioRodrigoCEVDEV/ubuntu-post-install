@@ -130,6 +130,43 @@ common_install_deb() {
     fi
 }
 
+common_install_gnome_extension() {
+    local label="$1" uuid="$2" pk="$3"
+
+    if ! command -v gnome-shell >/dev/null 2>&1 || ! command -v gnome-extensions >/dev/null 2>&1; then
+        common_warn "GNOME Shell ou gnome-extensions não encontrado. ${label} foi ignorado neste ambiente."
+        return 0
+    fi
+
+    if gnome-extensions list 2>/dev/null | grep -qx "$uuid"; then
+        common_log "Extensão ${label} já está instalada; pulando."
+        return 0
+    fi
+
+    local shell_major extension_json zip_file download_path safe_name
+    shell_major="$(gnome-shell --version | grep -oE '[0-9]+' | head -n 1)"
+    safe_name="${uuid//[^a-zA-Z0-9_-]/_}"
+    extension_json="$COMMON_TEMP_DIR/${safe_name}-extension.json"
+    zip_file="$COMMON_TEMP_DIR/${safe_name}.zip"
+
+    common_log "Buscando uma versão do ${label} compatível com GNOME Shell ${shell_major}..."
+    curl -fsSL "https://extensions.gnome.org/extension-info/?pk=${pk}&shell_version=${shell_major}" -o "$extension_json"
+    download_path="$(jq -r '.download_url // empty' "$extension_json")"
+    [[ -n "$download_path" ]] || {
+        common_error "O GNOME Extensions não informou um pacote compatível do ${label}."
+        return 1
+    }
+
+    if [[ "$download_path" == http* ]]; then
+        curl -fL --retry 3 "$download_path" -o "$zip_file"
+    else
+        curl -fL --retry 3 "https://extensions.gnome.org${download_path}" -o "$zip_file"
+    fi
+
+    gnome-extensions install --force "$zip_file"
+    common_success "${label} instalado. A ativação fica para uma etapa posterior."
+}
+
 common_finish() {
     common_success "${COMMON_COMPONENT:-Instalação} finalizada."
     printf 'Log: %s\n' "${COMMON_LOG_FILE:-não disponível}"

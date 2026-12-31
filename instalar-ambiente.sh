@@ -35,7 +35,10 @@ declare -a APP_SCRIPTS=(
     "dbeaver.sh"
     "docker.sh"
     "opencode.sh"
+    "vlc.sh"
     "blesh.sh"
+    "advanced-media-controller.sh"
+    "gsconnect.sh"
     "vitals.sh"
 )
 
@@ -94,7 +97,7 @@ echo "  - Cada módulo também cria seu próprio arquivo de log."
 echo "  - Para instalar um aplicativo isoladamente, execute o script correspondente em scripts/apps/."
 echo "  - O instalador não configura compartilhamentos Samba nem projetos Docker."
 echo "  - O usuário não é adicionado automaticamente ao grupo docker."
-echo "  - O Vitals é instalado, mas não é ativado automaticamente."
+echo "  - As extensões GNOME são instaladas, mas não são ativadas automaticamente."
 echo
 common_success "Execução do instalador principal finalizada."
 echo
