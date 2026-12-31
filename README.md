@@ -60,6 +60,7 @@ O projeto foi pensado para ser executado novamente: os módulos verificam se os 
   <img alt="Docker Engine + Compose" src="https://img.shields.io/badge/Docker%20%2B%20Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white">
   <img alt="OpenCode Desktop" src="https://img.shields.io/badge/OpenCode%20Desktop-1E1E1E?style=for-the-badge&logo=opencode&logoColor=white">
   <img alt="VLC" src="https://img.shields.io/badge/VLC-FF8800?style=for-the-badge&logo=vlcmediaplayer&logoColor=white">
+  <img alt="LibreOffice" src="https://img.shields.io/badge/LibreOffice-18A303?style=for-the-badge&logo=libreoffice&logoColor=white">
   <img alt="ble.sh" src="https://img.shields.io/badge/ble.sh-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white">
   <img alt="Advanced Media Controller" src="https://img.shields.io/badge/Advanced%20Media%20Controller-E95420?style=for-the-badge&logo=gnome&logoColor=white">
   <img alt="GSConnect" src="https://img.shields.io/badge/GSConnect-4A86CF?style=for-the-badge&logo=gnome&logoColor=white">
@@ -78,6 +79,7 @@ O projeto foi pensado para ser executado novamente: os módulos verificam se os 
 | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" height="32" alt="Logo do Docker"> | **Docker Engine + Compose** | `scripts/apps/docker.sh` | Instala Docker Engine e Docker Compose. |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="https://opencode.ai/brand/files/opencode-logo-dark-square.svg"><source media="(prefers-color-scheme: light)" srcset="https://opencode.ai/brand/files/opencode-logo-light-square.svg"><img src="https://opencode.ai/brand/files/opencode-logo-light-square.svg" height="32" alt="Logo do OpenCode Desktop"></picture> | **OpenCode Desktop** | `scripts/apps/opencode.sh` | Baixa o último `.deb` Linux `amd64` publicado no GitHub. |
 | <img src="https://cdn.simpleicons.org/vlcmediaplayer/FF8800" height="32" alt="Logo do VLC"> | **VLC** | `scripts/apps/vlc.sh` | Player multimídia instalado pelos repositórios do Ubuntu. |
+| <img src="https://cdn.simpleicons.org/libreoffice/18A303" height="32" alt="Logo do LibreOffice"> | **LibreOffice** | `scripts/apps/libreoffice.sh` | Suíte de escritório completa instalada pelos repositórios do Ubuntu. |
 | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bash/bash-original.svg" height="32" alt="Logo do Bash, usado pelo ble.sh"> | **ble.sh** | `scripts/apps/blesh.sh` | Editor avançado do Bash, com sugestões e autocomplete baseado no histórico. |
 | <img src="https://extensions.gnome.org/extension-data/icons/icon_9184.png" height="32" alt="Logo do Advanced Media Controller"> | **Advanced Media Controller** | `scripts/apps/advanced-media-controller.sh` | Extensão GNOME com controles de mídia MPRIS no painel. |
 | <img src="https://extensions.gnome.org/extension-data/icons/icon_1319_VlYFTP0.png" height="32" alt="Logo do GSConnect"> | **GSConnect** | `scripts/apps/gsconnect.sh` | Extensão GNOME compatível com KDE Connect para integração com dispositivos móveis. |
@@ -88,6 +90,7 @@ O projeto foi pensado para ser executado novamente: os módulos verificam se os 
 - **ble.sh:** instalado em `~/.local/share/blesh`. O módulo configura o carregamento automático em sessões interativas do Bash, adicionando um bloco identificado no `~/.bashrc`. Não duplica o bloco em execuções futuras. Abra um novo terminal ou execute `source ~/.bashrc` para ativar.
 - **OpenCode Desktop:** consulta a API de releases do GitHub e procura `opencode-desktop-linux-amd64.deb`. Se a API disponibilizar um digest SHA-256, o arquivo é validado antes da instalação.
 - **VLC:** instalado pelo pacote `vlc` disponibilizado nos repositórios oficiais do Ubuntu.
+- **LibreOffice:** instalado pelo pacote `libreoffice` disponibilizado nos repositórios oficiais do Ubuntu, incluindo os componentes da suíte de escritório.
 - **Advanced Media Controller:** o módulo instala a extensão `advanced-media-controller@sanjai.com` compatível com a versão principal do GNOME Shell detectada. A ativação da extensão fica a cargo do usuário.
 - **GSConnect:** o módulo instala a extensão `gsconnect@andyholmes.github.io` compatível com a versão principal do GNOME Shell detectada. A ativação e o pareamento com dispositivos ficam a cargo do usuário.
 - **Vitals:** o módulo instala a extensão compatível com a versão principal do GNOME Shell detectada. A ativação da extensão fica a cargo do usuário.
@@ -177,6 +180,7 @@ ubuntu-post-install/
         ├── docker.sh
         ├── opencode.sh
         ├── vlc.sh
+        ├── libreoffice.sh
         ├── blesh.sh
         ├── advanced-media-controller.sh
         ├── gsconnect.sh

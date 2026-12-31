@@ -36,6 +36,7 @@ declare -a APP_SCRIPTS=(
     "docker.sh"
     "opencode.sh"
     "vlc.sh"
+    "libreoffice.sh"
     "blesh.sh"
     "advanced-media-controller.sh"
     "gsconnect.sh"
