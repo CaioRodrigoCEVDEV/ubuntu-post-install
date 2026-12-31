@@ -1,8 +1,23 @@
-# Ubuntu Post-Install
+<p align="center">
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/ubuntu/ubuntu-original.svg" width="110" alt="Logo do Ubuntu" />
+</p>
 
-Instalador modular para preparar uma instalação nova do **Ubuntu Desktop**. O projeto mantém um instalador principal, que executa todos os módulos, e instaladores individuais para que você escolha exatamente quais aplicativos deseja instalar.
+<h1 align="center">Ubuntu Post-Install</h1>
 
-> **Idioma:** Português (Brasil) · **Plataforma:** Ubuntu `amd64`
+<p align="center">
+  Instalador modular para preparar uma instalação nova do <strong>Ubuntu Desktop</strong>.<br>
+  Execute todos os módulos de uma vez ou escolha apenas os aplicativos que deseja instalar.
+</p>
+
+<p align="center">
+  <img alt="Ubuntu 24.04 LTS | 26.04 LTS" src="https://img.shields.io/badge/Ubuntu-24.04%20LTS%20%7C%2026.04%20LTS-E95420?style=for-the-badge&logo=ubuntu&logoColor=white">
+  <img alt="Plataforma amd64" src="https://img.shields.io/badge/Plataforma-amd64-333333?style=for-the-badge&logo=linux&logoColor=white">
+  <img alt="Automação em Bash" src="https://img.shields.io/badge/Bash-automa%C3%A7%C3%A3o-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white">
+  <img alt="Licença MIT" src="https://img.shields.io/badge/Licen%C3%A7a-MIT-yellow?style=for-the-badge">
+  <img alt="Idioma Português do Brasil" src="https://img.shields.io/badge/Idioma-PT--BR-009C3B?style=for-the-badge&logo=brazil&logoColor=white">
+</p>
+
+---
 
 ## Sumário
 
@@ -12,6 +27,7 @@ Instalador modular para preparar uma instalação nova do **Ubuntu Desktop**. O 
 - [Como usar o instalador principal](#como-usar-o-instalador-principal)
 - [Instalar apenas um aplicativo](#instalar-apenas-um-aplicativo)
 - [Como funciona a estrutura](#como-funciona-a-estrutura)
+- [Fluxo de execução](#fluxo-de-execução)
 - [Logs e tratamento de falhas](#logs-e-tratamento-de-falhas)
 - [O que o projeto não faz](#o-que-o-projeto-não-faz)
 - [Segurança](#segurança)
@@ -26,12 +42,26 @@ O objetivo deste projeto é facilitar a preparação do ambiente após formatar 
 
 Você pode escolher entre duas formas de uso:
 
-1. **Instalação completa:** execute `instalar-ambiente.sh` para chamar todos os módulos na sequência.
-2. **Instalação seletiva:** execute somente o script da aplicação desejada dentro de `scripts/apps/`.
+| Modo | Como funciona |
+|---|---|
+| **Instalação completa** | Execute `instalar-ambiente.sh` para chamar todos os módulos na sequência. |
+| **Instalação seletiva** | Execute somente o script da aplicação desejada dentro de `scripts/apps/`. |
 
 Os instaladores individuais compartilham funções em `lib/common.sh`. Isso evita duplicar rotinas de validação, logs, instalação de pacotes e configuração de dependências.
 
 O projeto foi pensado para ser executado novamente: os módulos verificam se os pacotes ou componentes já estão instalados e, quando possível, pulam a etapa correspondente.
+
+<p align="center">
+  <img alt="Vim" src="https://img.shields.io/badge/Vim-019733?style=for-the-badge&logo=vim&logoColor=white">
+  <img alt="Samba" src="https://img.shields.io/badge/Samba-7A1F1F?style=for-the-badge">
+  <img alt="Google Chrome" src="https://img.shields.io/badge/Google%20Chrome-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white">
+  <img alt="Oracle VirtualBox" src="https://img.shields.io/badge/VirtualBox-183A61?style=for-the-badge&logo=virtualbox&logoColor=white">
+  <img alt="DBeaver Community" src="https://img.shields.io/badge/DBeaver-382923?style=for-the-badge&logo=dbeaver&logoColor=white">
+  <img alt="Docker Engine + Compose" src="https://img.shields.io/badge/Docker%20%2B%20Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white">
+  <img alt="OpenCode Desktop" src="https://img.shields.io/badge/OpenCode%20Desktop-1E1E1E?style=for-the-badge&logo=opencode&logoColor=white">
+  <img alt="ble.sh" src="https://img.shields.io/badge/ble.sh-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white">
+  <img alt="Vitals" src="https://img.shields.io/badge/Vitals-4A86CF?style=for-the-badge&logo=gnome&logoColor=white">
+</p>
 
 ## Aplicativos disponíveis
 
@@ -65,7 +95,8 @@ O instalador valida a distribuição, a arquitetura e a versão antes de executa
 | Ubuntu 25.10 | `amd64` | Compatibilidade best effort; utiliza pacotes Ubuntu para Docker e pede confirmação em execução individual. |
 | Ubuntu 26.04 LTS | `amd64` | Suportado pelo fluxo configurado. |
 
-**Atenção:** Ubuntu 25.10 chegou ao fim do suporte padrão em julho de 2026. Para novas instalações, prefira uma versão LTS que esteja dentro do período de suporte.
+> [!WARNING]
+> **Ubuntu 25.10 chegou ao fim do suporte padrão em julho de 2026.** Para novas instalações, prefira uma versão LTS que esteja dentro do período de suporte.
 
 A disponibilidade de repositórios e pacotes externos pode mudar. Mesmo em uma versão listada, um fornecedor pode ainda não disponibilizar pacotes compatíveis.
 
@@ -73,10 +104,8 @@ A disponibilidade de repositórios e pacotes externos pode mudar. Mesmo em uma v
 
 ### 1. Clonar o repositório
 
-Substitua `SEU_USUARIO` pelo seu usuário ou organização do GitHub:
-
 ```bash
-git clone https://github.com/SEU_USUARIO/ubuntu-post-install.git
+git clone https://github.com/CaioRodrigoCEVDEV/ubuntu-post-install.git
 cd ubuntu-post-install
 ```
 
@@ -94,7 +123,8 @@ chmod +x instalar-ambiente.sh
 
 O instalador principal atualiza os índices APT, instala as dependências comuns e executa os módulos em sequência. Se um módulo falhar, os demais continuam sendo executados e a falha aparece no resumo final.
 
-**Não execute com `sudo`.** O script deve ser iniciado pelo usuário normal; ele solicita privilégios administrativos por meio de `sudo` quando necessário.
+> [!IMPORTANT]
+> **Não execute com `sudo`.** O script deve ser iniciado pelo usuário normal; ele solicita privilégios administrativos por meio de `sudo` quando necessário.
 
 ## Instalar apenas um aplicativo
 
@@ -148,6 +178,21 @@ ubuntu-post-install/
 - `lib/common.sh`: concentra funções reutilizadas, como validação do Ubuntu, logs, verificação de pacotes e instalação APT.
 
 Ao adicionar uma aplicação, crie um novo módulo em `scripts/apps/` e inclua seu nome no array `APP_SCRIPTS` do instalador principal. Atualize também a tabela deste README.
+
+## Fluxo de execução
+
+```mermaid
+flowchart TD
+    A["Executar instalar-ambiente.sh"] --> B["Validar Ubuntu, arquitetura e versão"]
+    B --> C["Atualizar APT e instalar dependências básicas"]
+    C --> D["Executar módulos de scripts/apps/ em sequência"]
+    D --> E{"Módulo concluído?"}
+    E -- "Sim" --> F["Registrar em INSTALLED"]
+    E -- "Não" --> G["Registrar em FAILED e continuar"]
+    F --> H["Próximo módulo"]
+    G --> H
+    H --> I["Exibir resumo final e caminho dos logs"]
+```
 
 ## Logs e tratamento de falhas
 
